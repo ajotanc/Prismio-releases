@@ -29,7 +29,7 @@ A versão mais recente fica sempre na página de **[Releases](https://github.com
 |---|---|
 | **Android TV e celular** | `Prismio_<versão>.apk` |
 | **TV LG (webOS 5+, em teste)** | `Prismio_<versão>_webos.ipk` |
-| **TV Samsung (Tizen 5.5+, em teste)** | `Prismio_<versão>_tizen.wgt` (ainda não publicado) |
+| **TV Samsung (Tizen 5.5+, em teste)** | `Prismio_<versão>_tizen.wgt` |
 | **Windows** | `Prismio_<versão>_x64-setup.exe` (instalador) ou `Prismio_<versão>_x64.msi` |
 | **macOS** | `Prismio_<versão>_universal.dmg` (Apple Silicon e Intel) |
 | **Linux** | `Prismio_<versão>_x86_64.AppImage`, `Prismio_<versão>_amd64.deb`, `Prismio_<versão>_x86_64.rpm` ou `Prismio_<versão>_x64.tar.gz` |
@@ -66,8 +66,6 @@ No `ares-setup-device`, escolha adicionar: nome `tv`, IP da TV, porta `9922`, us
 O Developer Mode vale no máximo 1000 horas (cerca de 41 dias). Abra o app na TV e toque em **Extend** antes de vencer; se vencer, o Prismio sai da TV.
 
 ### Samsung (Tizen)
-
-> O pacote da Samsung **ainda não foi publicado**. Os passos abaixo valem quando a release trouxer o arquivo `_tizen.wgt`.
 
 1. Na TV, abra **Apps** e digite `1 2 3 4 5` no controle. Ligue **Developer mode**, escreva o IP do computador em **Host PC IP** e reinicie a TV.
 2. No computador, baixe o [TizenBrew Installer](https://github.com/reisxd/TizenBrewInstaller/releases/latest) (programa da comunidade, não é do Prismio nem da Samsung).
