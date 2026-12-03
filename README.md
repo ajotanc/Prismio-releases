@@ -28,6 +28,8 @@ A versão mais recente fica sempre na página de **[Releases](https://github.com
 | Sistema | Arquivo |
 |---|---|
 | **Android TV e celular** | `Prismio_<versão>.apk` |
+| **TV LG (webOS 5+, em teste)** | `Prismio_<versão>_webos.ipk` |
+| **TV Samsung (Tizen 5.5+, em teste)** | `Prismio_<versão>_tizen.wgt` (ainda não publicado) |
 | **Windows** | `Prismio_<versão>_x64-setup.exe` (instalador) ou `Prismio_<versão>_x64.msi` |
 | **macOS** | `Prismio_<versão>_universal.dmg` (Apple Silicon e Intel) |
 | **Linux** | `Prismio_<versão>_x86_64.AppImage`, `Prismio_<versão>_amd64.deb`, `Prismio_<versão>_x86_64.rpm` ou `Prismio_<versão>_x64.tar.gz` |
@@ -41,9 +43,44 @@ O site oficial também tem os botões de download, já escolhendo o sistema cert
 - **macOS:** abra o arquivo, arraste o Prismio para Aplicativos e, na primeira vez, escolha "Abrir mesmo assim" em Ajustes > Privacidade e Segurança.
 - **Linux:** no AppImage, marque o arquivo como executável e abra. No pacote .deb (Debian, Ubuntu e derivadas) ou .rpm (Fedora, openSUSE), instale pelo gerenciador de pacotes. No .tar.gz, descompacte e abra o Prismio.
 
+## TVs Samsung e LG (em teste)
+
+Para TVs **de 2020 em diante**, com um computador na mesma rede. **Ainda não testamos numa TV de verdade.** TV com Android ou Google TV usa o APK.
+
+### LG (webOS)
+
+1. Crie uma conta em [webostv.developer.lge.com](https://webostv.developer.lge.com).
+2. Na TV, instale o app **Developer Mode** pela LG Content Store, entre com a conta e ligue **Dev Mode Status** (a TV reinicia).
+3. Abra o app de novo e ligue **Key Server**. A tela mostra o IP da TV e a senha (passphrase).
+4. No computador, com o [Node.js](https://nodejs.org) instalado, baixe o `Prismio_<versão>_webos.ipk` e, na pasta dele, rode um comando por vez:
+
+```
+npm install -g @webos-tools/cli
+ares-setup-device
+ares-novacom --device tv --getkey
+ares-install --device tv Prismio_<versão>_webos.ipk
+```
+
+No `ares-setup-device`, escolha adicionar: nome `tv`, IP da TV, porta `9922`, usuário `prisoner`. O `--getkey` pede a passphrase.
+
+O Developer Mode vale no máximo 1000 horas (cerca de 41 dias). Abra o app na TV e toque em **Extend** antes de vencer; se vencer, o Prismio sai da TV.
+
+### Samsung (Tizen)
+
+> O pacote da Samsung **ainda não foi publicado**. Os passos abaixo valem quando a release trouxer o arquivo `_tizen.wgt`.
+
+1. Na TV, abra **Apps** e digite `1 2 3 4 5` no controle. Ligue **Developer mode**, escreva o IP do computador em **Host PC IP** e reinicie a TV.
+2. No computador, baixe o [TizenBrew Installer](https://github.com/reisxd/TizenBrewInstaller/releases/latest) (programa da comunidade, não é do Prismio nem da Samsung).
+3. Conecte na TV, escolha instalar do GitHub e digite `ajotanc/Prismio-releases`.
+4. Em TVs de 2023 em diante, ele pede o login na sua conta Samsung, uma vez, para assinar o app para a sua TV.
+
+### Com um assistente de IA
+
+No Claude Code ou em outro agente de terminal, peça: *"Siga o guia https://github.com/ajotanc/Prismio-releases/blob/master/AGENTS.md e instale o Prismio na minha TV."* Senhas você digita sempre por conta própria, nunca no chat. O guia, com os erros comuns, está em [AGENTS.md](AGENTS.md).
+
 ### Atualizações
 
-O app de computador se atualiza sozinho: ao abrir, ele procura a versão nova e avisa quando está pronta. No Android, baixe o arquivo novo desta página e instale por cima.
+O app de computador se atualiza sozinho: ao abrir, ele procura a versão nova e avisa quando está pronta. No Android, baixe o arquivo novo desta página e instale por cima. Nas TVs Samsung e LG, instale a versão nova pelos mesmos passos.
 
 ## Privacidade
 
